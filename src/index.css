@@ -1,0 +1,75 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #F26522;
+  --orange-dark: #D4551A;
+  --orange-light: #FF8C42;
+  --navy: #0D1B2A;
+  --navy-mid: #1A2E42;
+  --navy-light: #243B55;
+  --gray-50: #F8F9FA;
+  --gray-100: #F1F3F5;
+  --gray-200: #E9ECEF;
+  --gray-400: #ADB5BD;
+  --gray-600: #6C757D;
+  --gray-800: #343A40;
+  --white: #FFFFFF;
+  --text: #1A1A2E;
+  --text-light: #4A5568;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 20px rgba(0,0,0,.08);
+  --shadow-md: 0 8px 32px rgba(0,0,0,.12);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.18);
+  --transition: all .25s ease;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+#root { width: 100%; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 14px 28px; border-radius: 8px;
+  font-weight: 600; font-size: .95rem; cursor: pointer;
+  border: 2px solid transparent; transition: var(--transition); white-space: nowrap;
+  font-family: inherit;
+}
+.btn-primary { background: var(--orange); color: var(--white); border-color: var(--orange); }
+.btn-primary:hover { background: var(--orange-dark); border-color: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(242,101,34,.35); }
+.btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,.55); }
+.btn-outline:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+.btn-ghost { background: rgba(242,101,34,.1); color: var(--orange); border-color: rgba(242,101,34,.25); }
+.btn-ghost:hover { background: var(--orange); color: var(--white); border-color: var(--orange); transform: translateY(-2px); }
+
+.section { padding: 104px 0; }
+.section-dark { background: var(--navy); }
+.section-gray { background: var(--gray-50); }
+
+.section-header { text-align: center; margin-bottom: 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.section-tag { display: inline-block; background: rgba(242,101,34,.12); color: var(--orange); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; }
+.section-tag-light { background: rgba(255,255,255,.14); color: rgba(255,255,255,.85); }
+.section-title { font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 800; line-height: 1.15; color: var(--navy); margin: 0; }
+.section-title-light { color: var(--white); }
+.section-desc { color: var(--text-light); font-size: 1.05rem; max-width: 520px; margin: 0; }
+.section-desc-light { color: rgba(255,255,255,.65); }
+
+@keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeInUp   { from { opacity:0; transform:translateY(30px);  } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn     { from { opacity:0; }  to { opacity:1; } }
+@keyframes bounce     { 0%,100% { transform:translateY(0) rotate(45deg); } 50% { transform:translateY(6px) rotate(45deg); } }
+@keyframes truckSlide { 0%,100% { transform:translateX(0); } 50% { transform:translateX(10px); } }
+@keyframes spin       { to { transform:rotate(360deg); } }
